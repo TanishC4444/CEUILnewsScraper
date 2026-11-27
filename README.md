@@ -1,19 +1,24 @@
 # Current-Events News Collector
 
-An RSS/news-article collector that saves a corpus for the related CEUIL question-generation experiments.
+Collect RSS articles into a text corpus for current-events study and question-generation experiments. This collector does not require a language model.
 
-## Setup
+## Run locally
+
+Requires Python 3.10+, Git, and internet access.
 
 ```sh
+git clone https://github.com/TanishC4444/CEUILnewsScraper.git
+cd CEUILnewsScraper
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python news_scraper.py
 ```
 
-The source entry point is `news_scraper.py`. Review its corpus paths and configuration before running; the generator additionally needs its configured GGUF model. These commands perform collection or generation, rather than an offline preview.
+On Windows, activate with `.venv\Scripts\activate`. Review `FEEDS` in `news_scraper.py` before running. Output is written under `articles/`, including `news_articles.txt`. Each invocation processes the configured feeds and then exits. Use Ctrl+C to interrupt a long run.
 
-## Checked status
+## Status and troubleshooting
 
-Source and workflow configuration were inspected and the missing root dependency list was added. Live collection, model loading, and generated-question quality were not retested during this cleanup. Live publisher extraction was not run during cleanup; source page changes and content availability can affect results.
+Dependencies and source configuration were checked. Live extraction and current publisher compatibility have not been verified end to end. If a feed yields no content, check its URL and publisher accessibility; article extraction depends on the remote page structure. This repository contains historical corpus data and is not a finished news service.
 
-Keep generated data separate from a small, reproducible demonstration. [Detailed project guide](docs/project-guide.md)
+[Detailed project guide](docs/project-guide.md)
